@@ -5,7 +5,8 @@ const WAGES = { present: 300, half_day: 150, absent: 0 };
 export const getByDate = async (date) => {
     const riders = await getRiders();
     const [records] = await pool.query(
-        `SELECT a.*, u.name FROM attendance a JOIN user u ON a.rider_id = u.id WHERE a.date = ?`,
+        `SELECT a.id, a.rider_id, DATE_FORMAT(a.date, '%Y-%m-%d') as date, a.status, a.wage, a.paid, a.paid_at, a.paid_by, a.auto_absent, u.name
+         FROM attendance a JOIN user u ON a.rider_id = u.id WHERE a.date = ?`,
         [date]
     );
 
@@ -37,7 +38,8 @@ export const saveAttendance = async (riderId, date, status) => {
 
 export const getUnpaid = async () => {
     const [rows] = await pool.query(
-        `SELECT a.*, u.name FROM attendance a JOIN user u ON a.rider_id = u.id
+        `SELECT a.id, a.rider_id, DATE_FORMAT(a.date, '%Y-%m-%d') as date, a.status, a.wage, a.paid, a.paid_at, a.paid_by, a.auto_absent, u.name
+         FROM attendance a JOIN user u ON a.rider_id = u.id
          WHERE a.paid = 0 AND a.wage > 0 ORDER BY u.name ASC, a.date ASC`
     );
     return rows;
@@ -69,7 +71,8 @@ export const getSummary = async (date) => {
 
 export const getRiderRecord = async (riderId) => {
     const [records] = await pool.query(
-        `SELECT * FROM attendance WHERE rider_id = ? ORDER BY date DESC`,
+        `SELECT id, rider_id, DATE_FORMAT(date, '%Y-%m-%d') as date, status, wage, paid, paid_at, paid_by, auto_absent
+         FROM attendance WHERE rider_id = ? ORDER BY date DESC`,
         [riderId]
     );
     const totalEarned = records.reduce((s, r) => s + Number(r.wage), 0);
