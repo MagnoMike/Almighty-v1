@@ -68,7 +68,7 @@ export default function OtpVerify({ signupData, onBack }) {
 
     try {
       // verify OTP
-      const otpRes = await fetch('http://127.0.0.1:3000/otp/verify', {
+      const otpRes = await fetch('/api/otp/verify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: signupData.email, code })
@@ -80,7 +80,7 @@ export default function OtpVerify({ signupData, onBack }) {
       }
 
       // save to DB
-      const signupRes = await fetch('http://127.0.0.1:3000/auth/new', {
+      const signupRes = await fetch('/api/auth/new', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -95,7 +95,7 @@ export default function OtpVerify({ signupData, onBack }) {
       if (!signupRes.ok) return setError(signupResult.error || 'Failed to create account.')
 
       // auto login
-      const loginRes = await fetch('http://127.0.0.1:3000/auth/login', {
+      const loginRes = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: signupData.email, password: signupData.password })
@@ -121,7 +121,7 @@ export default function OtpVerify({ signupData, onBack }) {
     setResent(false)
     setAttempts(0)
     try {
-      const res = await fetch('http://127.0.0.1:3000/otp/send', {
+      const res = await fetch('/api/otp/send', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: signupData.email })

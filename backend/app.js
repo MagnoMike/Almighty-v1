@@ -13,14 +13,10 @@ import reportRoute from './routes/reportRoute.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const corsOptions = {
-    origin: ['http://localhost:5173', 'http://localhost:5174']
-}
-
 const app = express();
 
 app.use(express.json());
-app.use(cors(corsOptions));
+app.use(cors());
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 app.use('/auth', userRoute);
 app.use('/otp', otpRoute);

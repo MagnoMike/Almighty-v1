@@ -34,7 +34,7 @@ export default function RiderProfile() {
   async function fetchProfile() {
     try {
       const token = localStorage.getItem('token')
-      const res = await fetch('http://127.0.0.1:3000/auth/profile', {
+      const res = await fetch('/api/auth/profile', {
         headers: { 'Authorization': `Bearer ${token}` }
       })
       const data = await res.json()
@@ -51,7 +51,7 @@ export default function RiderProfile() {
     if (!fname.trim()) return setError('Name is required.')
     try {
       const token = localStorage.getItem('token')
-      const res = await fetch('http://127.0.0.1:3000/auth/profile', {
+      const res = await fetch('/api/auth/profile', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify({ name: fname, phone: fphone })
@@ -71,7 +71,7 @@ export default function RiderProfile() {
     if (newPw !== confirmPw) return setPwError('Passwords do not match.')
     try {
       const token = localStorage.getItem('token')
-      const res = await fetch('http://127.0.0.1:3000/auth/password', {
+      const res = await fetch('/api/auth/password', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify({ currentPassword: currentPw, newPassword: newPw })

@@ -63,7 +63,7 @@ export default function AdminOrders() {
   async function fetchOrders() {
     try {
       const token = localStorage.getItem('token')
-      const res = await fetch('http://127.0.0.1:3000/orders/all', {
+      const res = await fetch('/api/orders/all', {
         headers: { 'Authorization': `Bearer ${token}` }
       })
       const data = await res.json()
@@ -75,7 +75,7 @@ export default function AdminOrders() {
   async function fetchRiders() {
     try {
       const token = localStorage.getItem('token')
-      const res = await fetch('http://127.0.0.1:3000/auth/riders', {
+      const res = await fetch('/api/auth/riders', {
         headers: { 'Authorization': `Bearer ${token}` }
       })
       const data = await res.json()
@@ -85,7 +85,7 @@ export default function AdminOrders() {
 
   async function fetchProducts() {
     try {
-      const res = await fetch('http://127.0.0.1:3000/products?active=true')
+      const res = await fetch('/api/products?active=true')
       const data = await res.json()
       if (data.success) setProducts(data.products)
     } catch {}
@@ -112,7 +112,7 @@ export default function AdminOrders() {
     setPosError('')
     try {
       const token = localStorage.getItem('token')
-      const res = await fetch('http://127.0.0.1:3000/orders/walkin', {
+      const res = await fetch('/api/orders/walkin', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify({ items: posCart })
@@ -131,7 +131,7 @@ export default function AdminOrders() {
   async function handleAccept(id) {
     try {
       const token = localStorage.getItem('token')
-      await fetch(`http://127.0.0.1:3000/orders/accept/${id}`, {
+      await fetch(`/api/orders/accept/${id}`, {
         method: 'PATCH',
         headers: { 'Authorization': `Bearer ${token}` }
       })
@@ -145,7 +145,7 @@ export default function AdminOrders() {
     if (!selectedRider) return setAssignError('Please select a rider.')
     try {
       const token = localStorage.getItem('token')
-      const res = await fetch(`http://127.0.0.1:3000/orders/assign/${selected.id}`, {
+      const res = await fetch(`/api/orders/assign/${selected.id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify({ riderId: selectedRider })
@@ -162,7 +162,7 @@ export default function AdminOrders() {
   async function handleCancel(id) {
     try {
       const token = localStorage.getItem('token')
-      await fetch(`http://127.0.0.1:3000/orders/decline/${id}`, {
+      await fetch(`/api/orders/decline/${id}`, {
         method: 'PATCH',
         headers: { 'Authorization': `Bearer ${token}` }
       })
@@ -231,7 +231,7 @@ export default function AdminOrders() {
             {showOrderDetail.proof_photo && (
               <div style={{ marginTop: '14px' }}>
                 <div style={{ fontWeight: 600, fontSize: '13px', marginBottom: '8px' }}>Proof of Delivery</div>
-                <img src={`http://127.0.0.1:3000${showOrderDetail.proof_photo}`} alt="proof"
+                <img src={`/api${showOrderDetail.proof_photo}`} alt="proof"
                   style={{ width: '100%', borderRadius: '12px', maxHeight: '220px', objectFit: 'cover' }} />
               </div>
             )}
@@ -323,7 +323,7 @@ export default function AdminOrders() {
                     <div key={p.id} className="list-row" style={{ cursor: 'pointer' }} onClick={() => posAddItem(p)}>
                       <div style={{ width: '48px', height: '48px', borderRadius: '10px', overflow: 'hidden', background: 'var(--tint-2)', flexShrink: 0 }}>
                         {p.image ? (
-                          <img src={`http://127.0.0.1:3000${p.image}`} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                          <img src={`/api${p.image}`} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                         ) : (
                           <div style={{ width: '100%', height: '100%', display: 'grid', placeItems: 'center' }}>
                             <SvgIcon paths={['M21 8l-9-5-9 5 9 5 9-5z', 'M3 8v8l9 5 9-5V8', 'M12 13v8']} size={20} />

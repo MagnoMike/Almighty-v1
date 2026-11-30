@@ -61,7 +61,7 @@ export default function Orders() {
   async function fetchOrders() {
     try {
       const token = localStorage.getItem('token')
-      const res = await fetch('http://127.0.0.1:3000/orders/my', {
+      const res = await fetch('/api/orders/my', {
         headers: { 'Authorization': `Bearer ${token}` }
       })
       const data = await res.json()
@@ -74,7 +74,7 @@ export default function Orders() {
     setCancelError('')
     try {
       const token = localStorage.getItem('token')
-      const res = await fetch(`http://127.0.0.1:3000/orders/cancel/${orderId}`, {
+      const res = await fetch(`/api/orders/cancel/${orderId}`, {
         method: 'PATCH',
         headers: { 'Authorization': `Bearer ${token}` }
       })

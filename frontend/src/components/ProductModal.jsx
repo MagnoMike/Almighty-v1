@@ -18,7 +18,7 @@ export default function ProductModal({ product, onClose, onAdded, onBuyNow, mode
   async function fetchVariants() {
     setLoadingVariants(true)
     try {
-      const res = await fetch(`http://127.0.0.1:3000/products/${product.id}/variants`)
+      const res = await fetch(`/api/products/${product.id}/variants`)
       const data = await res.json()
       if (data.success) {
         setVariants(data.variants)
@@ -75,7 +75,7 @@ export default function ProductModal({ product, onClose, onAdded, onBuyNow, mode
         <div className="row" style={{ gap: '14px', marginBottom: '16px' }}>
           <div style={{ width: '80px', height: '80px', borderRadius: '12px', overflow: 'hidden', background: 'var(--tint-2)', flexShrink: 0 }}>
             {product.image ? (
-              <img src={`http://127.0.0.1:3000${product.image}`} alt={product.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <img src={`/api${product.image}`} alt={product.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             ) : (
               <div style={{ width: '100%', height: '100%', display: 'grid', placeItems: 'center', color: 'var(--muted)' }}>
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>

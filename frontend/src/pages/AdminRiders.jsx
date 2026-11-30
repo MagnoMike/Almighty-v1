@@ -35,7 +35,7 @@ export default function AdminRiders() {
   useEffect(() => {
     fetchRiders()
     const token = localStorage.getItem('token')
-    fetch('http://127.0.0.1:3000/orders/all', { headers: { 'Authorization': `Bearer ${token}` } })
+    fetch('/api/orders/all', { headers: { 'Authorization': `Bearer ${token}` } })
       .then(r => r.json())
       .then(d => { if (d.success) setNewOrdersCount(d.orders.filter(o => o.status === 'new').length) })
       .catch(() => {})
@@ -45,7 +45,7 @@ export default function AdminRiders() {
     setLoading(true)
     try {
       const token = localStorage.getItem('token')
-      const res = await fetch('http://127.0.0.1:3000/auth/riders', {
+      const res = await fetch('/api/auth/riders', {
         headers: { 'Authorization': `Bearer ${token}` }
       })
       const data = await res.json()
@@ -71,7 +71,7 @@ export default function AdminRiders() {
     if (fpassword.length < 8) return setFormError('Password must be at least 8 characters.')
     try {
       const token = localStorage.getItem('token')
-      const res = await fetch('http://127.0.0.1:3000/auth/riders', {
+      const res = await fetch('/api/auth/riders', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify({ name: fname, email: femail, phone: fphone, password: fpassword })
@@ -91,7 +91,7 @@ export default function AdminRiders() {
       const token = localStorage.getItem('token')
       const body = { name: fname, email: femail, phone: fphone }
       if (fpassword) body.password = fpassword
-      const res = await fetch(`http://127.0.0.1:3000/auth/riders/${selected.id}`, {
+      const res = await fetch(`/api/auth/riders/${selected.id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify(body)
@@ -107,7 +107,7 @@ export default function AdminRiders() {
   async function handleDelete() {
     try {
       const token = localStorage.getItem('token')
-      await fetch(`http://127.0.0.1:3000/auth/riders/${selected.id}`, {
+      await fetch(`/api/auth/riders/${selected.id}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
       })

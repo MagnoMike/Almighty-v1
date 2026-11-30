@@ -45,8 +45,8 @@ export default function AdminOverview() {
     try {
       const token = localStorage.getItem('token')
       const [ordersRes, productsRes] = await Promise.all([
-        fetch('http://127.0.0.1:3000/orders/all', { headers: { 'Authorization': `Bearer ${token}` } }),
-        fetch('http://127.0.0.1:3000/products')
+        fetch('/api/orders/all', { headers: { 'Authorization': `Bearer ${token}` } }),
+        fetch('/api/products')
       ])
       const ordersData = await ordersRes.json()
       const productsData = await productsRes.json()

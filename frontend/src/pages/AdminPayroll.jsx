@@ -62,7 +62,7 @@ export default function AdminPayroll() {
     setLoading(true)
     try {
       const token = localStorage.getItem('token')
-      const res = await fetch(`http://127.0.0.1:3000/attendance?date=${date}`, {
+      const res = await fetch(`/api/attendance?date=${date}`, {
         headers: { 'Authorization': `Bearer ${token}` }
       })
       const data = await res.json()
@@ -77,7 +77,7 @@ export default function AdminPayroll() {
   async function fetchUnpaid() {
     try {
       const token = localStorage.getItem('token')
-      const res = await fetch('http://127.0.0.1:3000/attendance/unpaid', {
+      const res = await fetch('/api/attendance/unpaid', {
         headers: { 'Authorization': `Bearer ${token}` }
       })
       const data = await res.json()
@@ -88,7 +88,7 @@ export default function AdminPayroll() {
   async function fetchNewOrders() {
     try {
       const token = localStorage.getItem('token')
-      const res = await fetch('http://127.0.0.1:3000/orders/all', { headers: { 'Authorization': `Bearer ${token}` } })
+      const res = await fetch('/api/orders/all', { headers: { 'Authorization': `Bearer ${token}` } })
       const data = await res.json()
       if (data.success) setNewOrdersCount(data.orders.filter(o => o.status === 'new').length)
     } catch {}
@@ -98,7 +98,7 @@ export default function AdminPayroll() {
     setShowRiderRecord(rider)
     try {
       const token = localStorage.getItem('token')
-      const res = await fetch(`http://127.0.0.1:3000/attendance/rider/${rider.rider_id}`, {
+      const res = await fetch(`/api/attendance/rider/${rider.rider_id}`, {
         headers: { 'Authorization': `Bearer ${token}` }
       })
       const data = await res.json()
@@ -114,7 +114,7 @@ export default function AdminPayroll() {
     const newStatus = r?.status === status ? null : status
     try {
       const token = localStorage.getItem('token')
-      await fetch('http://127.0.0.1:3000/attendance', {
+      await fetch('/api/attendance', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify({ riderId, date, status: newStatus || 'absent' })
@@ -127,7 +127,7 @@ export default function AdminPayroll() {
   async function handlePay(riderId) {
     try {
       const token = localStorage.getItem('token')
-      await fetch('http://127.0.0.1:3000/attendance/pay-all', {
+      await fetch('/api/attendance/pay-all', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify({ riderId, paidBy: adminName })

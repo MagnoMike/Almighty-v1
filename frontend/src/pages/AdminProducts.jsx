@@ -58,7 +58,7 @@ export default function AdminProducts() {
     fetchProducts()
     // fetch new orders count for badge
     const token = localStorage.getItem('token')
-    fetch('http://127.0.0.1:3000/orders/all', { headers: { 'Authorization': `Bearer ${token}` } })
+    fetch('/api/orders/all', { headers: { 'Authorization': `Bearer ${token}` } })
       .then(r => r.json())
       .then(d => { if (d.success) setNewOrdersCount(d.orders.filter(o => o.status === 'new').length) })
       .catch(() => {})
@@ -67,7 +67,7 @@ export default function AdminProducts() {
   async function fetchProducts() {
     setLoading(true)
     try {
-      const res = await fetch('http://127.0.0.1:3000/products')
+      const res = await fetch('/api/products')
       const data = await res.json()
       if (data.success) setProducts(data.products)
     } catch {}
@@ -113,7 +113,7 @@ export default function AdminProducts() {
       formData.append('active', factive ? 1 : 0)
       if (fimage) formData.append('image', fimage)
 
-      const res = await fetch('http://127.0.0.1:3000/products', {
+      const res = await fetch('/api/products', {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${token}` },
         body: formData
@@ -145,7 +145,7 @@ export default function AdminProducts() {
       formData.append('active', factive ? 1 : 0)
       if (fimage) formData.append('image', fimage)
 
-      const res = await fetch(`http://127.0.0.1:3000/products/${selected.id}`, {
+      const res = await fetch(`/api/products/${selected.id}`, {
         method: 'PATCH',
         headers: { 'Authorization': `Bearer ${token}` },
         body: formData
@@ -163,7 +163,7 @@ export default function AdminProducts() {
     if (!fstockQty || Number(fstockQty) <= 0) return setFormError('Enter a valid quantity.')
     try {
       const token = localStorage.getItem('token')
-      const res = await fetch(`http://127.0.0.1:3000/products/${selected.id}/stock-in`, {
+      const res = await fetch(`/api/products/${selected.id}/stock-in`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify({ qty: Number(fstockQty) })
@@ -183,7 +183,7 @@ export default function AdminProducts() {
     setShowVariantsModal(true)
     try {
       const token = localStorage.getItem('token')
-      const res = await fetch(`http://127.0.0.1:3000/products/${p.id}/variants`, {
+      const res = await fetch(`/api/products/${p.id}/variants`, {
         headers: { 'Authorization': `Bearer ${token}` }
       })
       const data = await res.json()
@@ -196,7 +196,7 @@ export default function AdminProducts() {
     if (!vsize || !vprice) return setVariantError('Size and price are required.')
     try {
       const token = localStorage.getItem('token')
-      const res = await fetch(`http://127.0.0.1:3000/products/${variantProduct.id}/variants`, {
+      const res = await fetch(`/api/products/${variantProduct.id}/variants`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify({ size: vsize, flavor: vflavor, price: Number(vprice), stock: Number(vstock) || 0 })
@@ -212,7 +212,7 @@ export default function AdminProducts() {
   async function handleDeleteVariant(variantId) {
     try {
       const token = localStorage.getItem('token')
-      await fetch(`http://127.0.0.1:3000/products/${variantProduct.id}/variants/${variantId}`, {
+      await fetch(`/api/products/${variantProduct.id}/variants/${variantId}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
       })
@@ -224,7 +224,7 @@ export default function AdminProducts() {
   async function handleDelete() {
     try {
       const token = localStorage.getItem('token')
-      await fetch(`http://127.0.0.1:3000/products/${selected.id}`, {
+      await fetch(`/api/products/${selected.id}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
       })
@@ -289,7 +289,7 @@ export default function AdminProducts() {
               </div>
             ) : selected?.image ? (
               <div>
-                <img src={`http://127.0.0.1:3000${selected.image}`} alt="current"
+                <img src={`/api${selected.image}`} alt="current"
                   style={{ width: '80px', height: '80px', objectFit: 'cover', borderRadius: '10px', marginBottom: '8px' }} />
                 <div style={{ fontSize: '13px', color: 'var(--muted)' }}>Current photo — click to replace</div>
               </div>

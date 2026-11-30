@@ -43,10 +43,10 @@ export default function AdminReports() {
       const headers = { 'Authorization': `Bearer ${token}` }
 
       const [sumRes, bestRes, forecastRes, payrollRes] = await Promise.all([
-        fetch(`http://127.0.0.1:3000/reports/summary?from=${from}&to=${to}`, { headers }),
-        fetch(`http://127.0.0.1:3000/reports/best-selling?from=${from}&to=${to}`, { headers }),
-        fetch(`http://127.0.0.1:3000/reports/forecast`, { headers }),
-        fetch(`http://127.0.0.1:3000/reports/payroll?from=${from}&to=${to}`, { headers })
+        fetch(`/api/reports/summary?from=${from}&to=${to}`, { headers }),
+        fetch(`/api/reports/best-selling?from=${from}&to=${to}`, { headers }),
+        fetch(`/api/reports/forecast`, { headers }),
+        fetch(`/api/reports/payroll?from=${from}&to=${to}`, { headers })
       ])
 
       const sumData = await sumRes.json()
@@ -65,7 +65,7 @@ export default function AdminReports() {
   async function fetchNewOrders() {
     try {
       const token = localStorage.getItem('token')
-      const res = await fetch('http://127.0.0.1:3000/orders/all', { headers: { 'Authorization': `Bearer ${token}` } })
+      const res = await fetch('/api/orders/all', { headers: { 'Authorization': `Bearer ${token}` } })
       const data = await res.json()
       if (data.success) setNewOrdersCount(data.orders.filter(o => o.status === 'new').length)
     } catch {}

@@ -44,7 +44,7 @@ export default function RiderDeliveries() {
   async function fetchOrders() {
     try {
       const token = localStorage.getItem('token')
-      const res = await fetch('http://127.0.0.1:3000/orders/rider', {
+      const res = await fetch('/api/orders/rider', {
         headers: { 'Authorization': `Bearer ${token}` }
       })
       const data = await res.json()
@@ -63,7 +63,7 @@ export default function RiderDeliveries() {
       const token = localStorage.getItem('token')
       const formData = new FormData()
       formData.append('proof', proofPhoto)
-      await fetch(`http://127.0.0.1:3000/orders/deliver/${id}`, {
+      await fetch(`/api/orders/deliver/${id}`, {
         method: 'PATCH',
         headers: { 'Authorization': `Bearer ${token}` },
         body: formData

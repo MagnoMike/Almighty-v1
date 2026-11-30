@@ -58,7 +58,7 @@ export default function ForgotPassword() {
     if (!email) return setError('Email is required.')
     setLoading(true); setError('')
     try {
-      const res = await fetch('http://127.0.0.1:3000/auth/forgot-password', {
+      const res = await fetch('/api/auth/forgot-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email })
@@ -80,7 +80,7 @@ export default function ForgotPassword() {
     if (attempts >= 3) return setError('Too many attempts. Please request a new OTP.')
     setLoading(true); setError('')
     try {
-      const res = await fetch('http://127.0.0.1:3000/otp/verify', {
+      const res = await fetch('/api/otp/verify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, code })
@@ -96,7 +96,7 @@ export default function ForgotPassword() {
   async function handleResend() {
     setResending(true); setError(''); setResent(false); setAttempts(0)
     try {
-      const res = await fetch('http://127.0.0.1:3000/auth/forgot-password', {
+      const res = await fetch('/api/auth/forgot-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email })
@@ -117,7 +117,7 @@ export default function ForgotPassword() {
     if (newPassword !== confirmPassword) return setError('Passwords do not match.')
     setLoading(true); setError('')
     try {
-      const res = await fetch('http://127.0.0.1:3000/auth/reset-password', {
+      const res = await fetch('/api/auth/reset-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, newPassword })

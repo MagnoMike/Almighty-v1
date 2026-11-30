@@ -57,7 +57,7 @@ export default function Shop() {
   async function fetchProducts() {
     setLoading(true)
     try {
-      const res = await fetch('http://127.0.0.1:3000/products')
+      const res = await fetch('/api/products')
       const data = await res.json()
       if (data.success) setProducts(data.products)
     } catch {
@@ -69,7 +69,7 @@ export default function Shop() {
 
   async function fetchCategories() {
     try {
-      const res = await fetch('http://127.0.0.1:3000/products/categories')
+      const res = await fetch('/api/products/categories')
       const data = await res.json()
       if (data.success) setCategories(['All', ...data.categories])
     } catch {}
@@ -116,7 +116,7 @@ export default function Shop() {
       const freshCart = await getCart()
       setCart(freshCart)
 
-      const res = await fetch('http://127.0.0.1:3000/auth/profile', {
+      const res = await fetch('/api/auth/profile', {
         headers: { 'Authorization': `Bearer ${token}` }
       })
       const data = await res.json()
@@ -141,7 +141,7 @@ export default function Shop() {
       const items = buyNowItem
         ? [{ id: buyNowItem.id, name: buyNowItem.name, price: buyNowItem.price, qty: buyNowItem.qty, variant_id: buyNowItem.variant_id || null }]
         : cart.map(i => ({ id: i.product_id, name: i.name, price: i.price, qty: i.qty, variant_id: i.variant_id || null }))
-      const res = await fetch('http://127.0.0.1:3000/orders/place', {
+      const res = await fetch('/api/orders/place', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify({ phone, address: street, notes, items })
@@ -218,7 +218,7 @@ export default function Shop() {
                   <div key={item.product_id} className="cart-item">
                     <div className="th">
                       <div className="pimg">
-                        {item.image ? <img src={`http://127.0.0.1:3000${item.image}`} alt={item.name} /> : null}
+                        {item.image ? <img src={`/api${item.image}`} alt={item.name} /> : null}
                       </div>
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
@@ -341,7 +341,23 @@ export default function Shop() {
           mode={showProductModal.mode}
           onClose={() => setShowProductModal(null)}
           onAdded={(items) => { setCart(items); showToast('Added to cart') }}
-          onBuyNow={(item) => { setBuyNowItem(item); setShowProductModal(null); setShowCheckout(true) }}
+          onBuyNow={async (item) => {
+            setShowProductModal(null)
+            setBuyNowItem(item)
+            setCheckoutError('')
+            try {
+              const token = localStorage.getItem('token')
+              const res = await fetch('/api/auth/profile', {
+                headers: { 'Authorization': `Bearer ${token}` }
+              })
+              const data = await res.json()
+              if (data.success && data.user) {
+                setPhone(data.user.phone || '')
+                setStreet(data.user.address || '')
+              }
+            } catch {}
+            setShowCheckout(true)
+          }}
         />
       )}
 
@@ -399,7 +415,7 @@ export default function Shop() {
                   <article key={p.id} className="pcard">
                     <div className="pimg">
                       {p.image ? (
-                        <img src={`http://127.0.0.1:3000${p.image}`} alt={p.name} />
+                        <img src={`/api${p.image}`} alt={p.name} />
                       ) : null}
                       {p.stock <= 0 && <div className="sold">Sold out</div>}
                     </div>

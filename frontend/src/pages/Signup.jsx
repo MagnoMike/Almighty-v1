@@ -31,7 +31,7 @@ export default function Signup() {
     setError('')
 
     try {
-      const res = await fetch('http://127.0.0.1:3000/otp/send', {
+      const res = await fetch('/api/otp/send', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: f.email.value })

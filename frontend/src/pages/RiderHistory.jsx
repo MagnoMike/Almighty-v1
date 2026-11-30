@@ -35,7 +35,7 @@ export default function RiderHistory() {
   async function fetchOrders() {
     try {
       const token = localStorage.getItem('token')
-      const res = await fetch('http://127.0.0.1:3000/orders/rider', {
+      const res = await fetch('/api/orders/rider', {
         headers: { 'Authorization': `Bearer ${token}` }
       })
       const data = await res.json()
@@ -100,7 +100,7 @@ export default function RiderHistory() {
             {selected.proof_photo && (
               <div style={{ marginTop: '14px' }}>
                 <div style={{ fontWeight: 600, fontSize: '13px', marginBottom: '8px' }}>Proof of Delivery</div>
-                <img src={`http://127.0.0.1:3000${selected.proof_photo}`} alt="proof"
+                <img src={`/api${selected.proof_photo}`} alt="proof"
                   style={{ width: '100%', borderRadius: '12px', maxHeight: '200px', objectFit: 'cover' }} />
               </div>
             )}
